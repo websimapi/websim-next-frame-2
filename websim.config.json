@@ -1,0 +1,30 @@
+{
+  "database": {
+    "schema": {
+      "user_leaderboard": {
+        "id": {
+          "type": "uuid",
+          "description": "User ID (primary key)"
+        },
+        "user_id": {
+          "type": "uuid", 
+          "description": "Reference to user"
+        },
+        "total_confirmed_frames": {
+          "type": "integer",
+          "description": "Total number of confirmed frames across all days"
+        },
+        "day_0_data": { "type": "text", "description": "Frame data for day 1" },
+        "day_0_status": { "type": "text", "description": "Status: pending/confirmed" },
+        "day_0_timestamp": { "type": "timestamptz", "description": "Submission time" },
+        "day_0_prompt": { "type": "text", "description": "User prompt for frame" },
+        "day_1_data": { "type": "text", "description": "Frame data for day 2" },
+        "day_1_status": { "type": "text", "description": "Status: pending/confirmed" },
+        "day_1_timestamp": { "type": "timestamptz", "description": "Submission time" },
+        "day_1_prompt": { "type": "text", "description": "User prompt for frame" }
+      }
+    },
+    "instructions": "This database stores a blockchain-like consensus system where each user has one row with 366 columns for each day of the year. Frame submissions are processed through comments and verified against consensus data. Status can be 'pending' (awaiting consensus) or 'confirmed' (accepted by consensus)."
+  }
+}
+
